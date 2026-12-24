@@ -1,0 +1,36 @@
+# Raw and derived local data (never commit raw or customer-level data)
+data/
+*.zip
+
+# Secrets and local environment
+.env
+.env.local
+*.pem
+*.key
+
+# Python caches and virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Power BI local caches / temp files
+*.pbi/
+powerbi/cache/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Temporary scratch
+tmp/
+*.log

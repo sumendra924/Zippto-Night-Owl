@@ -1,0 +1,16 @@
+# Pinned core dependencies observed in local environment (Python 3.13.3)
+pandas==3.1.1
+numpy==2.3.2
+scipy==1.18.1
+matplotlib==3.11.2
+seaborn==0.13.2
+python-dotenv==1.2.4
+tzdata==2025.2
+streamlit==1.67.0
+
+# Optional / required in later stages (install only when needed):
+# statsmodels
+# pytest
+# SQLAlchemy
+# PyMySQL
+# reportlab
