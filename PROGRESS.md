@@ -43,3 +43,39 @@
 1. Confirm MySQL 8 credentials in `.env` and install `PyMySQL` (or load via `mysql` CLI).
 2. Load cleaned fact, dimensions, experiment assignments, and cost tables into MySQL 8 with `DECIMAL` money columns.
 3. Build `sql/q01.sql` through `sql/q12.sql`, shared views, 896 store-night fixed-cost ledger (including idle store-nights), Pandas cross-check, city × hour matrix, waterfall, and break-even table.
+
+---
+
+## Day 2 — Answer all 12 questions and reconcile every rupee ✅ DONE (Pandas) / ⏳ MySQL Pending Creds (2026-12-25 IST)
+
+### Execution Status
+- **Independent Pandas Engine (`src/day2_analysis.py`):** **EXECUTED & VERIFIED** — all 12 answers, literal `cost_sheet.json` unit economics, net-GMV sensitivity, complete 896 store-night ledger, city × IST hour matrix, waterfall, break-even table, hour/arm bridges, and 3 publication-quality PNG charts generated.
+- **MySQL 8 SQL Suite (`sql/`):** **WRITTEN & READY, live execution blocked pending `.env` credentials** (`mysql 8.0.46` installed and listening on `127.0.0.1:3306`; `.env` not yet created). Run `python -m src.load_mysql` after creating `.env` to load tables and produce `reports/mysql_results.json`.
+- **Tests (`tests/test_day2_economics.py` + Day 1 suite):** **20/20 passing**.
+
+### Outputs Produced
+- **SQL scripts:** `sql/00_create_schema.sql`, `sql/01_load_data.sql`, `sql/02_create_views.sql`, `sql/03_diagnostics_and_breakdowns.sql`, `sql/q01.sql`–`sql/q12.sql`.
+- **Python modules & runner:** `src/load_mysql.py`, `src/day2_analysis.py`, `run_day2.ps1`.
+- **Reports:** `reports/answers.md`, `reports/day2_unit_economics.md`, `reports/day2_results.json`.
+- **Aggregate CSV tables (`reports/tables/`):** `city_hour_post_launch.csv`, `contribution_waterfall.csv`, `city_night_breakeven.csv`, `night_store_ledger_summary.csv`, `hour_breakdown_bridge.csv`, `arm_breakdown_bridge.csv`.
+- **Charts (`reports/figures/`):** `day2_contribution_waterfall.png`, `day2_city_hour_heatmap.png`, `day2_breakeven_gap.png`.
+
+### Key Verified Numbers (Day 2)
+- **Q1 (All 16 weeks delivered):** `316,981`
+- **Q2 (Post-launch Net GMV rank):** #1 Bengaluru `₹32,123,771.74` | #2 Mumbai `₹29,164,027.49` | #3 Gurugram `₹17,017,372.66` | #4 Hyderabad `₹16,815,852.52`
+- **Q3 (Night share):** `16.8904%` (`29,343 / 173,726`)
+- **Q4 (Gross AOV):** Night `₹475.08` | Day `₹575.30`
+- **Q5 (On-time %):** Night `80.3122%` | Day `66.5840%`
+- **Q6 (CM/order, incl. 896 store-nights = `₹2,060,800.00`):** Night **`₹-21.52`** (var `₹48.71`, total **`₹-631,513.43`**) | Day **`₹97.17`** (`₹0.00` night fixed cost)
+- **Q6 Net-GMV sensitivity:** Night **`₹-24.36`/order** (total `₹-714,893.05`); `275` orders had `net_gmv < discount` (diff vs floored-at-0 = `₹1,863.74`).
+- **Q7 (Worst night city):** **Hyderabad** (`₹-52.14/order`, `22.59` orders/night vs `46.32` break-even). **Bengaluru** is closest (`44.96` vs `46.57`, `₹-1.77/order`).
+- **Q8 (Night repeat rate):** `85.7159%` (`7,687 / 8,968`)
+- **Q9 (Refund rate):** Night `2.7188%` | Day `1.8104%`
+- **Q10 (Duplicates removed):** `3,702` canonical (`1,133` exact raw + `2,569` representation)
+- **Q11 (Raw UTC `Z` rows):** `102,224`
+- **Q12 (Experiment night orders/user, all 42,000 assigned users):** Free delivery `0.746706` vs Control `0.650129` (**`+14.8550%`** lift; note avg fee `₹0.00` vs `₹25.00` lowers var CM/order from `₹61.99` to `₹37.26`).
+- **Empty store-nights:** `0 / 896` (`₹0.00`). All 16 enabled stores served ≥1 order every post-launch night.
+
+### Remaining Risks & Next Steps (Day 3)
+1. **Optional live MySQL 8 verification:** Add MySQL credentials to `.env`, run `python -m src.load_mysql`, and diff `reports/mysql_results.json` against `reports/day2_results.json`.
+2. **Day 3:** Build rigorous SciPy/Statsmodels experiment analysis (SRM, covariate balance, Welch/proportion/bootstrap CIs, weekly novelty panel, daytime spillover test, and distinguish fee waiver effect from night launch effect). Install `statsmodels` if available/approved.

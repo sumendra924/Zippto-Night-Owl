@@ -1,0 +1,12 @@
+step,total_inr,per_order_inr,kind
+1. Gross GMV (reference),13940154.26,475.08,reference
+2. Promo discounts (reference),-318078.94,-10.84,reference
+3. Goods margin (22% of GMV-discount),2996856.57,102.13,component
+4. Delivery fees collected,339725.0,11.58,component
+5. Net revenue,3336581.57,113.71,subtotal
+6. Rider cost (IST hour rate),-1701894.0,-58.0,component
+7. Packaging cost (INR 7/order),-205401.0,-7.0,component
+8. Variable contribution,1429286.57,48.71,subtotal
+9. Active store-night fixed cost,-2060800.0,-70.23,component
+10. Empty store-night fixed cost,0.0,0.0,component
+11. Total night contribution,-631513.43,-21.52,total

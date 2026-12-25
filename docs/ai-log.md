@@ -30,3 +30,27 @@ Tracking real AI-assisted decisions, how each was verified, genuine errors caugh
 3. **PowerShell quoting & `Test-NetConnection` CIM warning (minor tooling error):**
    - *What happened:* Inline `python -c` commands with nested quotes failed syntax checks under Windows PowerShell 5.1.
    - *Fix:* Moved profiling logic to a standalone Python script for clean, reproducible execution.
+
+---
+
+## Day 2 — 2026-12-25 IST
+
+### 1. Where AI helped
+- Authored idempotent MySQL 8 schema (`DECIMAL` money columns, PK/FK constraints, recursive 56-date calendar), 5 reusable analytical views, `sql/q01.sql`–`sql/q12.sql`, diagnostic checks, and `src/load_mysql.py`.
+- Built independent Pandas computation engine (`src/day2_analysis.py`), rupee-level reconciliation assertions across city/hour/arm bridges, net-GMV sensitivity, and 3 publication-quality Matplotlib/Seaborn charts.
+- Added 8 Day 2 unit/reconciliation tests (`tests/test_day2_economics.py`).
+
+### 2. How we checked it
+- Asserted exact 896 store-nights (`56 × 16`) = `₹2,060,800.00`, `₹0.00` night fixed cost assigned to day orders, and `≤ ₹0.10` rounding bridge across city, hour, and experiment-arm breakdowns back to Q6 total (`₹-631,513.43`).
+- Verified `Q1`, `Q10`, and `Q11` match Day 1 `data_profile.json` verbatim, and `Q12` preserves all `42,000` assigned users.
+- Visually inspected all three generated PNGs (`day2_contribution_waterfall.png`, `day2_city_hour_heatmap.png`, `day2_breakeven_gap.png`) using image inspection.
+- Ran regex privacy scan across all Day 2 Markdown, JSON, and CSV outputs (`0` customer IDs leaked).
+
+### 3. Genuine errors / issues caught & corrected
+1. **Chart visual issues caught by inspecting rendered PNGs:**
+   - *Waterfall:* Displayed `₹-0.00` (negative zero float sign) on the empty store-night bar (`0` empty nights). Fixed to display `₹0.00` above the axis.
+   - *Break-even chart:* Legend box overlapped the Hyderabad bar (`22.6`..`46.3`). Moved legend cleanly above the plot and widened `xlim` so `48.2` has breathing room.
+   - *Heatmap:* Hours `04:00` and `05:00` are absent because stores are closed `04:00–05:59 IST`. Clarified this explicitly in the chart title so readers don't mistake it for missing data.
+2. **Hardcoded literal inside SQL view (`sql/02_create_views.sql`):**
+   - Replaced literal `2300.00` in `vw_city_night_breakeven` with `MAX(l.fixed_cost_inr)` so every rate flows directly from `dim_cost_params`.
+3. **Honest execution status:** `.env` is absent so live MySQL 8 query execution is explicitly marked `blocked_missing_credentials` rather than fabricated or guessed.
