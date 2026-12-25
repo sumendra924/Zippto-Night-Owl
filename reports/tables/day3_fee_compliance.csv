@@ -1,0 +1,5 @@
+period,experiment_group,delivery_fee,orders
+day,control,15.0,71512
+day,free_delivery,15.0,72871
+night,control,25.0,13589
+night,free_delivery,0.0,15754

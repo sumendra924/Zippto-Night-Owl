@@ -79,3 +79,32 @@
 ### Remaining Risks & Next Steps (Day 3)
 1. **Optional live MySQL 8 verification:** Add MySQL credentials to `.env`, run `python -m src.load_mysql`, and diff `reports/mysql_results.json` against `reports/day2_results.json`.
 2. **Day 3:** Build rigorous SciPy/Statsmodels experiment analysis (SRM, covariate balance, Welch/proportion/bootstrap CIs, weekly novelty panel, daytime spillover test, and distinguish fee waiver effect from night launch effect). Install `statsmodels` if available/approved.
+
+---
+
+## Day 3 — Test the waiver and challenge the growth story ✅ DONE (2026-12-25 IST)
+
+### Execution Status
+- **Experiment Engine (`src/day3_experiment.py`):** **EXECUTED & VERIFIED** using `SciPy 1.18.1` + exact Liang-Zeger **CR1 user-clustered OLS** (`statsmodels` not installed; mathematically equivalent sandwich covariance, `G = 42,000` clusters).
+- **Seed & Bootstrap:** `RANDOM_SEED = 42`, `4,000` whole-user stratified bootstrap draws for relative lift and AOV ratio-of-totals CIs.
+- **Tests (`tests/test_day3_experiment.py` + Days 1–2):** **27/27 passing**.
+
+### Outputs Produced
+- `src/day3_experiment.py`, `run_day3.ps1`, `tests/test_day3_experiment.py`
+- `reports/day3_experiment_report.md`, `reports/day3_results.json`
+- Tables (`reports/tables/`): `day3_balance_checks.csv`, `day3_outcomes_summary.csv`, `day3_weekly_panel_effects.csv`, `day3_fee_compliance.csv`, `day3_daytime_bonus.csv`
+- Charts (`reports/figures/`): `day3_weekly_treatment_effects.png`, `day3_outcome_forest_plot.png`, `day3_daytime_bonus.png`
+
+### Key Verified Findings (Day 3)
+- **Integrity & SRM:** `21,098` free_delivery vs `20,902` control (`42,000` unique, `0` post-launch signups, `0` missing joins). SRM χ² `p = 0.3389` (binomial `p = 0.3413`). City balance `p = 0.4925`. Max `|SMD| = 0.02555` (< `0.05` across all covariates; tenure `p = 0.0088` reflects large `N = 42k`, only `3.0`-day gap).
+- **100% Fee Compliance:** Night `free_delivery = ₹0.00` (15,754 orders), `control = ₹25.00` (13,589 orders); Day `₹15.00` in both arms.
+- **PRIMARY (exact match to Day 2 Q12):** Night orders/user = **`0.746706`** vs **`0.650129`** (`+0.096577`, 95% CI `[+0.0670, +0.1262]`, `p < 0.0001`), lift **`+14.85%`** (95% boot CI `[+10.07%, +19.72%]`).
+- **PROFIT REALITY:** Night var CM/user = **`₹27.82`** vs **`₹40.30`** (**`₹−12.48/user`**, 95% CI `[−14.16, −10.80]`, `p < 0.0001`). Total (night + day) var CM/user = **`₹−7.47/user`** (`p = 0.0204`, `p_BH = 0.0475`).
+- **MASSIVE NOVELTY DECAY (336,000 user-week panel):**
+  - W1: **`+36.57%`** (`p < 0.0001`) → W2: **`+27.19%`** → W7: **`+7.47%`** (`p = 0.0620`) → W8: **`−0.03%`** (`p = 0.9940`).
+  - CR1 user-clustered `free_delivery × week_idx`: **`−0.003375`** orders/user/wk (`p < 0.0001`).
+  - W7–W8 minus W1–W2: **`−0.04439`** (`p < 0.0001`).
+- **Daytime Bonus:** Observational early night adopters vs others (`self-selection!`): Δ in change = `−0.00268`/wk (`p = 0.6007`). Causal waiver effect on day orders: `+0.95%` (`p = 0.2752`); day var CM/user: `₹+5.01` (`p = 0.1062`).
+
+### Next Steps (Day 4)
+Build Power BI-ready views, star schema diagram, DAX measures, theme JSON, page layouts, filter QA matrix, and a working **Streamlit fallback** interactive dashboard (since Power BI Desktop/anonymous *Publish to web* is unverified).

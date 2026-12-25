@@ -1,0 +1,9 @@
+covariate,free_delivery_mean,control_mean,diff,smd,p_value,balanced_lt_0_05
+Account tenure at launch (days),253.6172,256.5688,-2.9516,-0.02555,0.0088,True
+Pre-launch delivered orders (W1–W8),3.4076,3.4141,-0.0065,-0.00215,0.8257,True
+"Pre-launch gross GMV (INR, W1–W8)",1961.7794,1972.9106,-11.1312,-0.00607,0.5337,True
+"Pre-launch variable CM (INR, W1–W8)",331.3982,333.5692,-2.171,-0.00682,0.4845,True
+City share: Bengaluru,0.3439,0.3406,0.0033,0.00692,0.4784,True
+City share: Gurugram,0.1767,0.1817,-0.005,-0.01293,0.1853,True
+City share: Hyderabad,0.1767,0.1785,-0.0018,-0.00484,0.6203,True
+City share: Mumbai,0.3027,0.2992,0.0035,0.00768,0.4311,True

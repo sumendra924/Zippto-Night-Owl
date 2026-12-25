@@ -54,3 +54,26 @@ Tracking real AI-assisted decisions, how each was verified, genuine errors caugh
 2. **Hardcoded literal inside SQL view (`sql/02_create_views.sql`):**
    - Replaced literal `2300.00` in `vw_city_night_breakeven` with `MAX(l.fixed_cost_inr)` so every rate flows directly from `dim_cost_params`.
 3. **Honest execution status:** `.env` is absent so live MySQL 8 query execution is explicitly marked `blocked_missing_credentials` rather than fabricated or guessed.
+
+---
+
+## Day 3 — 2026-12-25 IST
+
+### 1. Where AI helped
+- Built `src/day3_experiment.py` covering assignment/SRM/balance audits, fee compliance, Welch/proportion/delta-method tests, seeded 4,000-draw user-cluster bootstraps, Benjamini-Hochberg secondary multiplicity adjustment, exact CR1 user-clustered OLS on the 336,000-row user × 8-week panel, daytime spillover analysis, and 3 charts.
+- Added unit tests verifying CR1 OLS slope recovery, BH monotonicity, Q12 exact match, panel completeness, and PII-free reports (`tests/test_day3_experiment.py`).
+
+### 2. How we checked it
+- Asserted exact match between primary outcome (`0.746706` vs `0.650129`, `+14.855%`) and Day 2 Q12.
+- Verified CR1 estimator recovers exact slopes on noiseless synthetic clustered data (`1e-8` precision).
+- Visually inspected all 3 generated charts with image inspection.
+- Ran 27/27 automated tests including regex scan for leaked `customer_id`s.
+
+### 3. Genuine issues caught & corrected
+1. **Chart label & legend overlaps caught visually:**
+   - `day3_outcome_forest_plot.png`: `+14.85%`, `+1.67%`, and `+0.95%` overlapped error-bar caps → anchored labels cleanly outside `[ci_low, ci_high]`.
+   - `day3_daytime_bonus.png`: left legend overlapped bars → increased `ylim` and placed legend cleanly above bars; adjusted `₹-7.47` label outside CI cap.
+2. **Statistical reporting polish:**
+   - Explicitly noted why `tenure_days` shows `p = 0.0088` despite `|SMD| = 0.02555` (< 0.05 threshold): large `N = 42,000` detects tiny 3-day differences that are practically negligible.
+   - Replaced raw `p = 0.0` formatting for W7–W8 vs W1–W2 with `< 0.0001`.
+3. **Missing package disclosed honestly:** `statsmodels` is not installed, so exact CR1 Liang-Zeger user-clustered OLS was implemented directly in NumPy/SciPy rather than claiming `statsmodels` ran.
