@@ -1,17 +1,5 @@
-# Pinned core dependencies observed in local environment (Python 3.13.3)
-pandas==3.1.1
-numpy==2.3.2
-scipy==1.18.1
-matplotlib==3.11.2
-seaborn==0.13.2
-python-dotenv==1.2.4
-tzdata==2025.2
-streamlit==1.67.0
-plotly==7.1.0
-
-# Optional / required in later stages (install only when needed):
-# statsmodels
-# pytest
-# SQLAlchemy
-# PyMySQL
-# reportlab
+# Minimal runtime dependencies for Streamlit Community Cloud (app.py)
+# Full pinned local pipeline dependencies are in requirements-analysis.txt
+streamlit>=1.50,<2
+pandas>=2.2,<4
+plotly>=5.22,<8
