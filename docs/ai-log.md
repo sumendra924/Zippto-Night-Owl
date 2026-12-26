@@ -97,3 +97,20 @@ Tracking real AI-assisted decisions, how each was verified, genuine errors caugh
 3. **Order ID privacy catch in `dashboard_data/cleaning_audit.csv`:** Our strict test (`test_zero_pii_in_dashboard_data_and_powerbi`) caught synthetic example order IDs inside the copied `sample_evidence` column. Dropped `sample_evidence` from the public dashboard export so `dashboard_data/` contains zero `customer_id`s and zero `order_id`s.
 4. **Streamlit 1.67 deprecation fix:** Replaced `use_container_width=True` with `width="stretch"` across `app.py` for clean zero-warning rendering.
 5. **Streamlit Community Cloud dependency conflict fix:** Exact local Windows pins in `requirements.txt` (`scipy==1.18.1`, `matplotlib==3.11.2`, etc.) failed to resolve on Streamlit Cloud's Linux installer even though `app.py` only imports `streamlit`, `pandas`, and `plotly`. Split runtime dependencies into minimal `requirements.txt` (`streamlit>=1.50,<2`, `pandas>=2.2,<4`, `plotly>=5.22,<8`) and preserved exact local pins in `requirements-analysis.txt`.
+
+---
+
+## Day 5 — 2026-12-26 IST
+
+### 1. Where AI helped
+- Built `src/day5_forecast.py` (rolling-origin backtest over 56 post-launch days), `src/ask_the_data.py` (rules-based router with PII/SQL guards), `src/build_report_pdf.py` (HTML+CSS → headless Edge PDF), `README.md`, `docs/submission_checklist_and_prep.md`, and `tests/test_day5_packaging.py`.
+
+### 2. How we checked it
+- Visually inspected **all 9 rendered PDF pages** via PDF image reader for `₹` rendering, page breaks, orphan headings, chart legibility, and SQL wrapping.
+- Ran full 39-test automated suite covering Days 1–5 including PII checks and the `<= 600`-char 3-line summary guard.
+
+### 3. Genuine issues caught & corrected
+1. **PDF pagination & browser footer:** First render produced 13 pages with orphan spillovers (Pages 3, 6, 8) and a `file:///D:/...` footer. Fixed with `@page { margin: 0; }`, inner `.page` padding, tighter tables, and `max-height` on stacked charts → crisp **9-page PDF** with zero browser footers or orphan pages.
+2. **Test count accuracy:** Updated hardcoded `"41"` test count in PDF generator & checklist to exact **`39`**.
+3. **PII regex hygiene in Ask-the-Data demo:** Replaced a sample customer ID inside demo prompt #6 with `"a customer"` so public transcripts stay completely clean.
+4. **Pandas 4 deprecation warning:** Replaced `.dayofweek` with `.day_of_week` in `src/day5_forecast.py`.

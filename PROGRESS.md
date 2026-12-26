@@ -128,3 +128,23 @@ Build Power BI-ready views, star schema diagram, DAX measures, theme JSON, page 
 ### Next Steps (Day 5)
 1. Optionally deploy `app.py` on **Streamlit Community Cloud** (free, zero-login public link) and run `powerbi/signed_out_browser_test_plan.md` in an incognito window.
 2. **Day 5:** 28-day night demand forecast (rolling-origin seasonal naive vs weekday/trend model), polished public-ready PDF report with 1-page CFO memo, optional local Ask-the-Data interface, `README.md`, clean rebuild, privacy check, 90-second walkthrough, and 3-line submission summary (< 600 chars).
+
+### Power BI Public Sharing Test — VERIFIED BLOCKED (2026-12-26 IST)
+- Signed into Power BI Desktop & Service using college Microsoft 365 account and uploaded a harmless dummy file.
+- Clicking **File → Embed report → Publish to web (public)** returned: **`"Contact your admin to enable embed code creation"`**.
+- **Decision confirmed:** Use the live, login-free **Streamlit Community Cloud** deployment (`app.py`, verified working in Incognito) as the submitted public dashboard URL while keeping the full Power BI artifact kit in `powerbi/` + `sql/04_powerbi_views.sql`.
+- **Live public dashboard URL (Incognito-verified by user):** `https://zippto-night-owl-jbgpjwggrtymj27dcejdy8.streamlit.app/`
+
+---
+
+## Day 5 — Finish the bonuses and package the decision ✅ DONE (2026-12-26 IST)
+
+### Outputs Produced
+- **Bonus 1 (28-Day Night Demand Forecast):** `src/day5_forecast.py`, `reports/day5_forecast_results.json`, `reports/tables/day5_forecast_28d.csv`, `reports/tables/day5_forecast_weekly.csv`, `reports/figures/day5_night_demand_forecast.png`. Trained strictly on the `56` post-launch days (`29,343` orders; pre-launch zeros excluded). Rolling-origin WAPE: **`seasonal_naive` 3.66%** (MAE `18.64`) beats `weekday_trend_ols` 4.48% (MAE `22.84`); 28-day total = **`14,152` orders**.
+- **Bonus 2 ("Ask the Data" — rules-based, honestly labeled):** `src/ask_the_data.py`, `reports/day5_ask_the_data_demo.md` (`5/5` real questions answered with result/scope/SQL source; `2/2` disallowed requests rejected).
+- **Executive PDF Report (9 pages, Page 1 = exact 1-page CFO memo):** `src/build_report_pdf.py` → **`reports/Zippto_Night_Owl_Report.pdf`** (`1.03 MB`, visually verified all 9 pages, crisp `₹` rendering, zero browser headers/footers, zero orphan pages, Appendix A with all 12 Q&As + wrapped SQL).
+- **Public Packaging:** `README.md`, `docs/submission_checklist_and_prep.md` (M1–M7 mapping, 90-second walkthrough, interview Q&A, verified `< 600`-char 3-line summary, final go/no-go), `tests/test_day5_packaging.py`.
+
+### Remaining Manual Steps (User Only)
+1. Push Day 5 to GitHub (and check the PDF link opens cleanly without login in Incognito — or upload `reports/Zippto_Night_Owl_Report.pdf` to Google Drive set to *"Anyone with the link can view"*).
+2. Double-check the **3 links** on the submission form (links lock on submission!) and personally complete the submission + authorship certification before **Sun 27 Dec 2026, 11:59 PM IST**.
