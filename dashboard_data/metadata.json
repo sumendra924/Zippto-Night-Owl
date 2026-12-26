@@ -1,0 +1,8 @@
+{
+  "orders_agg_rows": 54614,
+  "store_night_ledger_rows": 896,
+  "exp_denominators_users": 42000,
+  "repeat_exact_rows": 23,
+  "qa_slices_total": 7,
+  "qa_slices_passed": 7
+}

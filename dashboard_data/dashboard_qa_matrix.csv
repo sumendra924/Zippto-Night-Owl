@@ -1,0 +1,8 @@
+slice,city,hour_band,launch_week,experiment_group,expected_orders,observed_orders,expected_gross_gmv_inr,observed_gross_gmv_inr,expected_fixed_cost_inr,observed_fixed_cost_inr,expected_cm_per_order_inr,observed_cm_per_order_inr,status
+"Default: All cities, all hours, W1–W8, all arms",All,All,All,All,173726,173726,97003805.44,97003805.44,2060800.0,2060800.0,77.13,77.13,PASS
+"City = Bengaluru (all hours, all weeks)",Bengaluru,All,All,All,58749,58749,32768928.7,32768928.7,515200.0,515200.0,80.06,80.06,PASS
+"Hour band = night_00_04 (all cities, all weeks)",All,night_00_04,All,All,29343,29343,13940154.26,13940154.26,2060800.0,2060800.0,-21.52,-21.52,PASS
+City = Hyderabad + night_00_04 (worst night city),Hyderabad,night_00_04,All,All,5061,5061,2420228.8,2420228.8,515200.0,515200.0,-52.14,-52.14,PASS
+Launch week = 1 + night_00_04,All,night_00_04,1,All,3946,3946,1850449.86,1850449.86,257600.0,257600.0,-18.96,-18.96,PASS
+Arm = free_delivery + night_00_04 (shared fixed excluded),All,night_00_04,All,free_delivery,15754,15754,7491593.21,7491593.21,0.0,0.0,37.26,37.26,PASS
+ZERO-ORDER SLICE: hour_band = early_morning_04_06 (closed),All,early_morning_04_06,All,All,0,0,0.0,0.0,0.0,0.0,,,PASS

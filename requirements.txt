@@ -7,6 +7,7 @@ seaborn==0.13.2
 python-dotenv==1.2.4
 tzdata==2025.2
 streamlit==1.67.0
+plotly==7.1.0
 
 # Optional / required in later stages (install only when needed):
 # statsmodels

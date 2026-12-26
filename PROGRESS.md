@@ -108,3 +108,23 @@
 
 ### Next Steps (Day 4)
 Build Power BI-ready views, star schema diagram, DAX measures, theme JSON, page layouts, filter QA matrix, and a working **Streamlit fallback** interactive dashboard (since Power BI Desktop/anonymous *Publish to web* is unverified).
+
+---
+
+## Day 4 — Build a Power BI dashboard a reviewer can verify ✅ DONE (Artifacts + Streamlit Live App) (2026-12-26 IST)
+
+### Honest Status: Power BI vs Streamlit
+- **Power BI Desktop:** Not installed in this environment; **no `.pbix` or Power BI public URL was faked**. Complete Power BI artifacts are ready in `powerbi/` + `sql/04_powerbi_views.sql` for manual Desktop assembly.
+- **Streamlit Live Fallback (`app.py`):** **BUILT & HEADLESS SMOKE-TESTED** across all 4 pages, reset button, and zero-order slice (`early_morning_04_06`), powered solely by zero-PII aggregated public CSVs in `dashboard_data/`. Ready for **zero-login anonymous deployment** on **Streamlit Community Cloud**.
+- **Tests (`tests/test_day4_dashboard.py` + Days 1–3):** **34/34 passing**.
+
+### Outputs Produced
+- **Power BI Artifacts (`powerbi/`):** `star_schema.md` (Mermaid ER diagram), `zippto_theme.json`, `dax_measures.md`, `power_query_steps.m`, `desktop_build_and_publish_guide.md`, `signed_out_browser_test_plan.md`.
+- **SQL View Layer:** `sql/04_powerbi_views.sql` (6 public zero-PII views).
+- **Public Data Mart (`dashboard_data/`, zero PII):** `orders_agg.csv` (`54,614` rows), `store_night_ledger.csv` (`896` rows, `₹2,060,800.00`), `exp_denominators.csv` (`42,000` users), `repeat_exact.csv` (`23` exact precomputed slices), `weekly_experiment.csv`, `outcomes_experiment.csv`, `city_breakeven.csv`, `contribution_waterfall.csv`, `cleaning_audit.csv`, `dashboard_qa_matrix.csv`, `metadata.json`.
+- **App & Code:** `app.py`, `.streamlit/config.toml`, `src/day4_dashboard_data.py`, `run_day4.ps1`, `tests/test_day4_dashboard.py`.
+- **QA Matrix:** `reports/tables/dashboard_qa_matrix.csv` — **7/7 PASS** (Default + Bengaluru + Night + Hyderabad×Night + W1×Night + `free_delivery`×Night + zero-order `early_morning_04_06`).
+
+### Next Steps (Day 5)
+1. Optionally deploy `app.py` on **Streamlit Community Cloud** (free, zero-login public link) and run `powerbi/signed_out_browser_test_plan.md` in an incognito window.
+2. **Day 5:** 28-day night demand forecast (rolling-origin seasonal naive vs weekday/trend model), polished public-ready PDF report with 1-page CFO memo, optional local Ask-the-Data interface, `README.md`, clean rebuild, privacy check, 90-second walkthrough, and 3-line submission summary (< 600 chars).

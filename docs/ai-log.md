@@ -77,3 +77,22 @@ Tracking real AI-assisted decisions, how each was verified, genuine errors caugh
    - Explicitly noted why `tenure_days` shows `p = 0.0088` despite `|SMD| = 0.02555` (< 0.05 threshold): large `N = 42,000` detects tiny 3-day differences that are practically negligible.
    - Replaced raw `p = 0.0` formatting for W7–W8 vs W1–W2 with `< 0.0001`.
 3. **Missing package disclosed honestly:** `statsmodels` is not installed, so exact CR1 Liang-Zeger user-clustered OLS was implemented directly in NumPy/SciPy rather than claiming `statsmodels` ran.
+
+---
+
+## Day 4 — 2026-12-26 IST
+
+### 1. Where AI helped
+- Generated complete Power BI artifact suite (`powerbi/`), Power BI-ready MySQL 8 star-schema views (`sql/04_powerbi_views.sql`), zero-PII public data mart (`src/day4_dashboard_data.py` → `dashboard_data/`), 7-slice automated QA matrix, and 4-page interactive Plotly/Streamlit dashboard (`app.py`).
+- Added automated unit, reconciliation, compilation, and PII/order-ID privacy tests (`tests/test_day4_dashboard.py`).
+
+### 2. How we checked it
+- Asserted exact 7/7 QA slice parity (orders, gross GMV, fixed cost, CM/order) including zero-order `early_morning_04_06`.
+- Asserted zero `customer_id` (`C######`) AND zero `order_id` (`O#######`) across all public `dashboard_data/` and `powerbi/` files and `app.py`.
+- Verified `app.py` renders all 4 pages, zero-order slice, and reset button cleanly with zero exceptions via `streamlit.testing.v1.AppTest`.
+
+### 3. Genuine issues caught & corrected
+1. **Deployment dependency catch (`requirements.txt`):** `app.py` imports `plotly==7.1.0`, which wasn't yet listed in `requirements.txt`. Pinned `plotly==7.1.0` so Streamlit Community Cloud installs cleanly.
+2. **Honesty boundary on Power BI:** Did not fabricate a `.pbix` or live Power BI URL since Power BI Desktop is absent locally; built full Desktop instructions alongside the working Streamlit fallback.
+3. **Order ID privacy catch in `dashboard_data/cleaning_audit.csv`:** Our strict test (`test_zero_pii_in_dashboard_data_and_powerbi`) caught synthetic example order IDs inside the copied `sample_evidence` column. Dropped `sample_evidence` from the public dashboard export so `dashboard_data/` contains zero `customer_id`s and zero `order_id`s.
+4. **Streamlit 1.67 deprecation fix:** Replaced `use_container_width=True` with `width="stretch"` across `app.py` for clean zero-warning rendering.
